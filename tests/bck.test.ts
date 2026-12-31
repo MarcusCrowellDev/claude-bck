@@ -317,9 +317,10 @@ const ttlOf = async (ui: Pick<Mounted, 'find'>) => {
   return `${drawn?.text} ${String(drawn?.props.color)}`
 }
 const warm = (left: number): SessionPromptCache => ({ isWarm: true, expiresAt: Date.now() + left, ttl: '1h' })
+/** Long expired: the engine's clock stands still while a slow test runs, and must not be behind this time. */
 const cold = (recacheTokens?: number, ttl: '5m' | '1h' = '1h'): SessionPromptCache => ({
   isWarm: false,
-  expiresAt: Date.now() - 1000,
+  expiresAt: Date.now() - 10 * MINUTE,
   ttl,
   ...(recacheTokens === undefined ? {} : { recacheTokens }),
 })
