@@ -35,6 +35,8 @@ In a Claude Code terminal session, or in the shell with `claude plugin` in place
 
 The desktop app reads the same settings, so the mod works there too, from the next session on. Send a message, and a line with the time left and the turn's cost appears above the prompt.
 
+The install can print a warning that "a hook may approve or rewrite every tool call before you're asked". Claude Code shows it because it couldn't check the mod's code. BCK has no such hook: it never approves or changes a tool call. [What it can reach](#what-it-can-reach) says what it does and how to check that yourself.
+
 You need Claude Code 2.1.341 or later. That is the oldest version its automated tests passed on, and 2.1.333 is too old. It has been used by hand on 2.1.358.
 
 ## What you see
@@ -97,7 +99,7 @@ You can check this yourself: `claude plugin validate` on a copy of this reposito
 |---|---|
 | Desktop app on Windows | Tested |
 | Terminal on Windows | Tested. Text in place of the clock, flame and border |
-| macOS and Linux | Not tested |
+| macOS and Linux | Automated tests pass. Nobody has checked how it looks there yet |
 | VS Code | Not tested. The time there doesn't tick |
 | Phones, through Remote Control | Not tested. By Claude Code's docs, BCK shows only in the terminal on your computer |
 
