@@ -30,4 +30,4 @@ claude plugin test .
 - **Rules go in `hooks/core.ts`,** as pure functions with tests. `hooks/register.tsx` is the only file that calls Claude Code.
 - **The oldest supported version** is in two places: `engines` in `.claude-plugin/plugin.json`, which CI reads, and the README. Change them together.
 - **The README** says what the mod can reach. Update it when a change adds a hook or a call.
-- **`CHANGELOG.md`:** add a line under **Unreleased** for anything a user would notice.
+- **`CHANGELOG.md`:** add a line for anything a user would notice, under **Unreleased** at the top. Add that heading if it is missing.
